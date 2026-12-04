@@ -1,0 +1,47 @@
+# Local inventory and machine-specific settings
+/Bang_ke_GitHub.csv
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.local.toml
+*.local.json
+*.key
+*.pem
+*.pfx
+*.p12
+*.kdbx
+*.log
+Thumbs.db
+Desktop.ini
+
+# Python, notebooks, and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.o
+*.obj
+*.exe
+*.dll
+
+# Lab data stored in the Drive or restricted staging area
+*.pcap
+*.pcapng
+*.wav
+*.vmdk
+*.vdi
+*.ova
+*.iso
+*.sqlite
+*.sqlite3
+*.db
+*.joblib
+*.pkl
+*.pickle

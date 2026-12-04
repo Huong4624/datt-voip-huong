@@ -1,0 +1,406 @@
+{
+  "scope": "Development tuning on the two actual V2 dates",
+  "held_dates": [
+    "2026-11-13",
+    "2026-11-14"
+  ],
+  "input_sha256": {
+    "reference_core.csv": "f8adad81742ea496ebdbb21912de4ea60dac6acc103a0d0ee89cfc595780614f",
+    "reference_expanded.csv": "3b1eb7cdbe41733760b570b74ba5f18474a55936e1b1740f20e9eb0c08183a21",
+    "call_catalog.csv": "eb95fad8a791ef9eea3820264a193b02897b5a18c7c3d06403a0ecd69fef0141",
+    "v2_development_windows.csv": "d4c339301dc26c379cb282f252d2b5b12ed8598e0d07126cdfb7c16ce07b1bfd",
+    "v2_development_calls.csv": "6d9124b5566d8189a4fd4bf784516b00ba1a8002340ea79ff3fad1c9a32ef80f",
+    "v2_collection_inventory.csv": "dfede52d220bec7b7b7d75bc9c1661b566b249c26d1e5999a3f6f6739bd363a8",
+    "v2_summary.json": "b8af19ce2ec33b660a0fd01db40a60528843c36981f2895ab56170c3e421f919",
+    "quality_policy.json": "91c5a76b8891e96e06a126619bf7e79f5d01a94e26470f759c160284832447c4",
+    "frozen_v1_model.json": "aa354a407ee873f672b560f24405eef2ee473a5f9a61a8950905f01d8ebbedb0"
+  },
+  "model_id": "KNN_V2_ecef6d5540492b15",
+  "k": 3,
+  "training_scopes": {
+    "V2_only": {
+      "calls": 30,
+      "windows": 660,
+      "dates": [
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "labels": {
+        "MEDIUM": 185,
+        "GOOD": 296,
+        "BAD": 179
+      }
+    },
+    "Core_plus_V2": {
+      "calls": 42,
+      "windows": 924,
+      "dates": [
+        "2026-10-26",
+        "2026-10-29",
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "labels": {
+        "GOOD": 416,
+        "BAD": 252,
+        "MEDIUM": 256
+      }
+    },
+    "Expanded_plus_V2": {
+      "calls": 101,
+      "windows": 2217,
+      "dates": [
+        "2026-10-23",
+        "2026-10-24",
+        "2026-10-25",
+        "2026-10-26",
+        "2026-10-29",
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "labels": {
+        "GOOD": 905,
+        "BAD": 659,
+        "MEDIUM": 653
+      }
+    }
+  },
+  "validation": {
+    "calls": 30,
+    "windows": 660,
+    "dates": [
+      "2026-11-13",
+      "2026-11-14"
+    ],
+    "labels": {
+      "GOOD": 296,
+      "MEDIUM": 185,
+      "BAD": 179
+    }
+  },
+  "results": [
+    {
+      "method": "KNN_V1",
+      "k": 1,
+      "mean_date_macro_f1": 0.9511686554877666,
+      "pooled_accuracy": 0.9590909090909091,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 0.9590909090909091,
+        "macro_f1": 0.9567065233089104,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 0.9394904458598726,
+            "recall": 0.9966216216216216,
+            "f1": 0.9672131147540983
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 0.9876543209876543,
+            "recall": 0.8648648648648649,
+            "f1": 0.9221902017291066
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 0.967391304347826,
+            "recall": 0.994413407821229,
+            "f1": 0.9807162534435262
+          }
+        },
+        "confusion_matrix": [
+          [
+            295,
+            1,
+            0
+          ],
+          [
+            19,
+            160,
+            6
+          ],
+          [
+            0,
+            1,
+            178
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    },
+    {
+      "method": "V2_only",
+      "k": 1,
+      "mean_date_macro_f1": 0.9796890656558733,
+      "pooled_accuracy": 0.9803030303030303,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 0.9803030303030303,
+        "macro_f1": 0.9794692140733764,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 0.979933110367893,
+            "recall": 0.9898648648648649,
+            "f1": 0.984873949579832
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 0.967391304347826,
+            "recall": 0.9621621621621622,
+            "f1": 0.964769647696477
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 0.9943502824858758,
+            "recall": 0.9832402234636871,
+            "f1": 0.9887640449438202
+          }
+        },
+        "confusion_matrix": [
+          [
+            293,
+            3,
+            0
+          ],
+          [
+            6,
+            178,
+            1
+          ],
+          [
+            0,
+            3,
+            176
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    },
+    {
+      "method": "Core_plus_V2",
+      "k": 3,
+      "mean_date_macro_f1": 0.9898320752755847,
+      "pooled_accuracy": 0.9863636363636363,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 0.9863636363636363,
+        "macro_f1": 0.9852400970263008,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 0.9833887043189369,
+            "recall": 1.0,
+            "f1": 0.9916247906197655
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 0.9943820224719101,
+            "recall": 0.9567567567567568,
+            "f1": 0.9752066115702479
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 0.9834254143646409,
+            "recall": 0.994413407821229,
+            "f1": 0.9888888888888889
+          }
+        },
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0
+          ],
+          [
+            5,
+            177,
+            3
+          ],
+          [
+            0,
+            1,
+            178
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    },
+    {
+      "method": "Expanded_plus_V2",
+      "k": 5,
+      "mean_date_macro_f1": 0.9934845347888825,
+      "pooled_accuracy": 0.990909090909091,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 0.990909090909091,
+        "macro_f1": 0.990436185267435,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 0.9866666666666667,
+            "recall": 1.0,
+            "f1": 0.9932885906040269
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 0.994475138121547,
+            "recall": 0.972972972972973,
+            "f1": 0.9836065573770492
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 0.994413407821229,
+            "recall": 0.994413407821229,
+            "f1": 0.994413407821229
+          }
+        },
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0
+          ],
+          [
+            4,
+            180,
+            1
+          ],
+          [
+            0,
+            1,
+            178
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    },
+    {
+      "method": "Majority",
+      "k": 0,
+      "mean_date_macro_f1": 0.1989660950753881,
+      "pooled_accuracy": 0.4484848484848485,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 0.4484848484848485,
+        "macro_f1": 0.20641562064156205,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 0.4484848484848485,
+            "recall": 1.0,
+            "f1": 0.6192468619246861
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0
+          ],
+          [
+            185,
+            0,
+            0
+          ],
+          [
+            179,
+            0,
+            0
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    },
+    {
+      "method": "Reference_rule",
+      "k": 0,
+      "mean_date_macro_f1": 1.0,
+      "pooled_accuracy": 1.0,
+      "by_label": {
+        "windows": 660,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "by_class": {
+          "GOOD": {
+            "support": 296,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MEDIUM": {
+            "support": 185,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "BAD": {
+            "support": 179,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            296,
+            0,
+            0
+          ],
+          [
+            0,
+            185,
+            0
+          ],
+          [
+            0,
+            0,
+            179
+          ]
+        ],
+        "order": [
+          "GOOD",
+          "MEDIUM",
+          "BAD"
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.13.16",
+    "numpy": "2.1.3"
+  },
+  "selection": "Primary training scope preselected in protocol; maximize mean per-day macro F1 on its k grid, ties choose smaller k."
+}

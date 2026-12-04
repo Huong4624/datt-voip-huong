@@ -1,0 +1,52 @@
+{
+  "version": "VOIPDESK_ALLCALLS_20261115_1",
+  "release_date_vn": "2026-11-15",
+  "source_dashboard": {
+    "name": "VoIPDesk_Streamlit_VM.zip",
+    "library_version": "2",
+    "sha256": "85f19a38e4d4a0c654906fd0fd28a63e6363490843d3a80d1bad6a2cb7e7f0d1"
+  },
+  "source_v2": "V2_Evidence_20261114_165849_620828.zip",
+  "source_kaggle": "Ket_qua_Kaggle_KNN_V2_Ngay15.zip",
+  "archive_counts": {
+    "attempts": 155,
+    "qa_accepted": 128,
+    "selected_datasets": 125,
+    "windows": 2811,
+    "knn_feature_valid": 2809,
+    "review_attempts": 27
+  },
+  "models": {
+    "v1_final_accuracy": 0.9562737642585551,
+    "v1_final_macro_f1": 0.9479362790097543,
+    "v2_dev_accuracy": 0.9863636363636363,
+    "v2_dev_macro_f1": 0.9852400970263008,
+    "v2_id": "KNN_V2_ecef6d5540492b15"
+  },
+  "software_validation": {
+    "pytest_passed": 29,
+    "runtime": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "streamlit": "1.50.0",
+      "plotly": "6.3.1"
+    },
+    "csv_metrics_recomputed": true,
+    "kaggle_six_byte_identical_outputs": true,
+    "gpu_status": "SYNTAX_AND_API_REVIEW_ONLY_NO_GPU_RUN",
+    "windows_status": "USER_EXECUTION_REQUIRED",
+    "real_lab_live_v2_status": "USER_EXECUTION_REQUIRED",
+    "browser_visual_status": "HEADLESS_BROWSER_UNAVAILABLE; STREAMLIT_APPTEST_PASSED"
+  },
+  "changes": [
+    "research archive and duplicate/conflict controls",
+    "all-call analytics and feature comparisons",
+    "V1 final / V2 DEV evaluation views",
+    "local Windows V2 live predictions with stale/stop handling",
+    "read-only evidence ZIP import",
+    "GPU CuPy notebook with parity gate",
+    "HTML instructions and 20-call supplementary plan"
+  ],
+  "scope": "Downloadable upgrade of existing VoIPDesk; not installed on user laptop or VM by this session. No lab configuration or frozen model changed."
+}

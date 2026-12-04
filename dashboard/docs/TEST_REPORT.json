@@ -1,0 +1,44 @@
+{
+  "status": "PASS_LOCAL",
+  "date": "2026-11-03",
+  "automated_tests": 20,
+  "failures": 0,
+  "duration_s": 6.358,
+  "runtime": "Python 3.12; Streamlit 1.50.0; NumPy 2.3.3; pandas 2.3.3; Plotly 6.3.1",
+  "checks": [
+    "Seven Streamlit pages via AppTest",
+    "Live -> STOPPED clears active grade",
+    "Collector stale / observer stale / relay stale / replay / null / direction identity",
+    "Immutable event IDs, deduplication and SQLite persistence",
+    "API authorization and stream identity",
+    "Actual archive sent twice by publisher to loopback API without duplication",
+    "40 history runs; selected 24; 528 windows; 526 valid; 503 correct",
+    "Python frozen-model predictions match 526 recorded predictions",
+    "C++ matches all 528 actual selected windows including 2 UNKNOWN",
+    "Streamlit CLI starts and health endpoint returns ok",
+    "bash -n install_vm.sh and check_vm.sh",
+    "Per-direction live labels also become UNKNOWN when a feature is missing"
+  ],
+  "not_executed": [
+    "Deployment onto user Windows/VM/GNS3",
+    "Windows PowerShell execution",
+    "Ubuntu systemd installation on user VM",
+    "Browser screenshot review of Streamlit UI: preview infrastructure could not access Python runtime",
+    "External/public URL deployment"
+  ],
+  "boundaries": {
+    "live_inference": "Existing Day28 Python observer; C++ delivered as separate CLI with parity verification",
+    "dataset_role": "Archived data never seeded into live state",
+    "network_scope": "Final quality evaluation covers HQ-BR1",
+    "original_protocol": "INCOMPLETE_UNCHANGED; amended evaluation kept separate"
+  },
+  "evidence": {
+    "source_zip_sha256": "69bb909c087698173fb95d66578583a8cfadfcc8a92bca0e608d63c2b9a022cb",
+    "evaluation_sha256": "40904a9aaa32c08ae79d5a570b1cc71f80e749636d2465b5483e8c3fb70f4845",
+    "model_sha256": "aa354a407ee873f672b560f24405eef2ee473a5f9a61a8950905f01d8ebbedb0"
+  },
+  "final_ui_recheck": {
+    "passed": 7,
+    "reason": "Readable recommendation selector; all seven pages checked after edit"
+  }
+}
